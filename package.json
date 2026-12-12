@@ -1,0 +1,17 @@
+{
+  "name": "gp2025-candidate-portal",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Web portal for Gram Panchayat candidate (Sarpanch / Member) entry - NP2026",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js"
+  },
+  "dependencies": {
+    "bcryptjs": "^2.4.3",
+    "express": "^4.21.2",
+    "mssql": "^10.0.6",
+    "multer": "^2.5.0",
+    "selfsigned": "^2.4.1"
+  }
+}

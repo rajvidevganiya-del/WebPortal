@@ -1,0 +1,1114 @@
+<!doctype html>
+<html lang="gu">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="theme-color" content="#15803d" />
+    <title>ઉમેદવાર એન્ટ્રી · Candidate Entry</title>
+    <link rel="stylesheet" href="styles.css" />
+    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='78' font-size='78'%3E%F0%9F%97%B3%EF%B8%8F%3C/text%3E%3C/svg%3E" />
+
+    <style>
+  .vslip {
+    width: 100%;
+    max-width: 720px;
+    margin: 0 auto 18px auto;
+    border: 1.5px solid #222;
+    background: #fff;
+    color: #111;
+    font-family: 'Noto Sans Gujarati', sans-serif;
+    page-break-inside: avoid;
+    break-inside: avoid;
+  }
+ .vslip-top {
+    background: var(--slip-bg, #5b1d15);
+    color: #fff;
+    padding: 5px 10px 6px 10px;
+  }
+  .vslip-title {
+    text-align: center;
+    font-size: 13.5px;
+    font-weight: 800;
+    color: #ffe8a3;
+    margin-bottom: 4px;
+    line-height: 1.2;
+  }
+  .vslip-hero {
+    display: grid;
+    grid-template-columns: 74px 1fr 80px;
+    align-items: center;
+    gap: 8px;
+  }
+  .vslip-photo {
+    width: 68px;
+    height: 78px;
+    object-fit: cover;
+    border-radius: 5px;
+    border: 2px solid #ffd54f;
+    background: #fff;
+  }
+  .vslip-center { text-align: center; }
+  .vslip-panel {
+    font-size: 16px;
+    font-weight: 800;
+    color: #fff;
+    margin-bottom: 4px;
+    line-height: 1.2;
+  }
+  .vslip-slogan {
+    display: inline-block;
+    background: #ffd600;
+    color: #111;
+    font-weight: 800;
+    font-size: 12px;
+    line-height: 1.25;
+    padding: 3px 11px;
+    border-radius: 5px;
+    box-shadow: 0 2px 4px rgba(0,0,0,0.3);
+  }
+  .vslip-sym-badge {
+    width: 74px;
+    height: 74px;
+    border-radius: 50%;
+    background: #fff;
+    border: 2.5px solid #ffd54f;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 3px;
+    margin: 0 auto;
+    color: #111;
+    overflow: hidden;
+  }
+  .vslip-sym-badge img {
+    width: 80%;
+    height: 72%;
+    object-fit: contain;
+    border-radius: 50%;
+  }
+  .vslip-sym-badge span {
+    font-size: 9px;
+    font-weight: 700;
+    line-height: 1;
+    margin-top: 2px;
+  }
+
+  .vslip-ballot {
+    display: grid;
+    grid-template-columns: 92px 1fr 84px 76px;
+    border-top: 2px solid #111;
+    border-bottom: 2px solid #111;
+    align-items: stretch;
+  }
+  .vslip-bhead {
+    background: #1d4e89;
+    color: #fff;
+    font-size: 12px;
+    font-weight: 700;
+    padding: 4px 6px;
+    text-align: center;
+    border-right: 1.5px solid #111;
+  }
+  .vslip-bhead.span2 { grid-column: span 2; border-right: none; }
+  .vslip-cell {
+    padding: 4px 6px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-right: 1.5px solid #111;
+    background: #f4f6f9;
+    box-sizing: border-box;
+  }
+  .vslip-cell:last-child { border-right: none; }
+
+  /* 1. Kram No. and Sarpanch/Member Name cover the whole box */
+  .vslip-sl {
+    font-size: 42px;
+    font-weight: 900;
+    color: #1a3a6c;
+    width: 100%;
+    height: 100%;
+    padding: 2px;
+    line-height: 1;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+  .vslip-cname {
+    font-size: 42px;
+    font-weight: 900;
+    color: #111;
+    width: 100%;
+    min-width: 0;
+    height: 100%;
+    padding: 2px 8px;
+    line-height: 1.05;
+    white-space: nowrap;
+    overflow: hidden;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+  }
+ /* Page 6: 1-column (per-2) matches Page 5 100%; 2-column (per-4/6/8) adapts cleanly */
+  .slip-page-table {
+    width: 100%;
+    table-layout: fixed;
+    border-collapse: collapse;
+  }
+  .slip-page-table .slip-grid-cell {
+    padding: 4px;
+    vertical-align: top;
+  }
+  .slip-page-table.per-2 .vslip {
+    max-width: 720px;
+    margin: 0 auto 12px auto;
+  }
+ .slip-page-table:not(.per-2) .slip-grid-cell {
+  width: 50%;
+  padding: 4px 4px;
+  vertical-align: top;
+}
+.slip-page-table:not(.per-2) .vslip {
+  width: 100%;
+  max-width: none;
+  margin: 0;
+}
+  .slip-page-table:not(.per-2) .vslip-hero {
+    grid-template-columns: 64px 1fr 70px;
+    gap: 6px;
+  }
+  .slip-page-table:not(.per-2) .vslip-photo {
+    width: 60px;
+    height: 70px;
+  }
+  .slip-page-table:not(.per-2) .vslip-sym-badge {
+    width: 66px;
+    height: 66px;
+  }
+  .slip-page-table:not(.per-2) .vslip-panel {
+    font-size: 15px;
+  }
+  .slip-page-table:not(.per-2) .vslip-slogan {
+    font-size: 11px;
+    padding: 3px 8px;
+  }
+  .slip-page-table:not(.per-2) .vslip-ballot {
+    grid-template-columns: 15% 1fr 14% 15%;
+  }
+  .slip-page-table:not(.per-2) .vslip-bhead {
+    font-size: 10px;
+    padding: 3px 2px;
+  }
+  .slip-page-table:not(.per-2) .vslip-mini-sym {
+    width: 38px;
+    height: 38px;
+  }
+  .slip-page-table:not(.per-2) .vslip-vote-custom-img {
+    width: 46px;
+    height: 32px;
+  }
+  /* 3. Ballot round symbol covers the circle */
+  .vslip-sym-cell {
+    padding: 4px;
+  }
+  .vslip-mini-sym {
+    width: 58px;
+    height: 58px;
+    border: 1.5px solid #222;
+    border-radius: 50%;
+    padding: 3px;
+    background: #fff;
+    object-fit: contain;
+  }
+
+  /* 2. Vote cell: YES/NO or Custom Uploaded Vote Image */
+  .vslip-vote-cell {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 2px;
+    padding: 4px;
+    cursor: pointer;
+    user-select: none;
+  }
+ .vslip-vote-custom-img {
+    width: 68px;
+    height: 46px;
+    object-fit: contain;
+    display: block;
+    margin: 0 auto;
+  }
+  .vslip-vote-badge {
+    font-size: 16px;
+    font-weight: 900;
+    padding: 4px 10px;
+    border-radius: 6px;
+    letter-spacing: 0.5px;
+  }
+  .vslip-vote-badge.yes {
+    background: #dcfce7;
+    color: #166534;
+    border: 1.5px solid #16a34a;
+  }
+  .vslip-vote-badge.no {
+    background: #fee2e2;
+    color: #991b1b;
+    border: 1.5px solid #dc2626;
+  }
+  .vslip-vote-hint {
+    font-size: 9px;
+    color: #64748b;
+  }
+
+  /* 4. Dynamic Slip Sizes (Small / Medium / Large) */
+  .vslip.slip-size-sm { max-width: 560px; }
+  .vslip.slip-size-sm .vslip-top { padding: 5px 8px; }
+  .vslip.slip-size-sm .vslip-title { font-size: 13px; margin-bottom: 4px; }
+  .vslip.slip-size-sm .vslip-hero { grid-template-columns: 70px 1fr 76px; gap: 6px; }
+  .vslip.slip-size-sm .vslip-photo { width: 66px; height: 76px; }
+  .vslip.slip-size-sm .vslip-panel { font-size: 15px; }
+  .vslip.slip-size-sm .vslip-slogan { font-size: 11px; padding: 3px 10px; }
+  .vslip.slip-size-sm .vslip-sym-badge { width: 70px; height: 70px; }
+  .vslip.slip-size-sm .vslip-ballot { grid-template-columns: 72px 1fr 66px 64px; }
+  .vslip.slip-size-sm .vslip-sl { font-size: 26px; }
+  .vslip.slip-size-sm .vslip-cname { font-size: 20px; padding: 4px 8px; }
+  .vslip.slip-size-sm .vslip-mini-sym { width: 44px; height: 44px; }
+  .vslip.slip-size-sm .vslip-voter { font-size: 11.5px; line-height: 1.4; padding: 2px 10px 6px 10px; }
+
+  .vslip.slip-size-lg { max-width: 840px; }
+  .vslip.slip-size-lg .vslip-title { font-size: 19px; }
+  .vslip.slip-size-lg .vslip-hero { grid-template-columns: 112px 1fr 120px; }
+  .vslip.slip-size-lg .vslip-photo { width: 106px; height: 122px; }
+  .vslip.slip-size-lg .vslip-panel { font-size: 23px; }
+  .vslip.slip-size-lg .vslip-slogan { font-size: 16px; padding: 6px 16px; }
+  .vslip.slip-size-lg .vslip-sym-badge { width: 112px; height: 112px; }
+  .vslip.slip-size-lg .vslip-ballot { grid-template-columns: 108px 1fr 98px 90px; }
+  .vslip.slip-size-lg .vslip-sl { font-size: 42px; }
+  .vslip.slip-size-lg .vslip-cname { font-size: 34px; }
+  .vslip.slip-size-lg .vslip-mini-sym { width: 68px; height: 68px; }
+  .vslip.slip-size-lg .vslip-voter { font-size: 15.5px; line-height: 1.65; }
+
+  @media print {
+    .vslip-vote-hint { display: none !important; }
+    .vslip-vote-badge.yes,
+    .vslip-vote-badge.no {
+      -webkit-print-color-adjust: exact !important;
+      print-color-adjust: exact !important;
+    }
+  }
+  .vslip-pub { display: flex; justify-content: space-between; font-size: 10.5px; padding: 3px 12px; color: #333; }
+  .vslip-cut { border-top: 1.5px dashed #444; text-align: center; font-size: 11px; color: #222; margin: 2px 0 6px 0; line-height: 1; }
+  .vslip-cut span { background: #fff; padding: 0 8px; position: relative; top: -6px; }
+  .vslip-voter { padding: 2px 14px 10px 14px; font-size: 13.5px; line-height: 1.55; }
+  .vslip-vtop { display: flex; justify-content: space-between; align-items: center; margin-bottom: 4px; font-weight: 700; }
+  .vslip-srbox { border: 1.5px solid #222; padding: 1px 14px; display: inline-block; background: #fafafa; }
+  .vslip-foot { background: #1f2421; color: #fff; text-align: center; font-size: 12.5px; font-weight: 700; padding: 5px 10px; }
+  .vslip-actions {
+    display: flex;
+    justify-content: flex-end;
+    gap: 8px;
+    padding: 6px 12px;
+    background: #f1f5f9;
+    border-top: 1px dashed #cbd5e1;
+  }
+  .vslip-actions button {
+    font-size: 12px;
+    padding: 4px 10px;
+    border-radius: 6px;
+    border: 1px solid #cbd5e1;
+    background: #fff;
+    cursor: pointer;
+    font-weight: 600;
+  }
+  .vslip-actions button:hover { background: #e2e8f0; }
+  .share-menu-wrap { position: relative; display: inline-block; }
+  .share-dropdown {
+    position: absolute;
+    right: 0;
+    top: 110%;
+    min-width: 195px;
+    background: #fff;
+    border: 1px solid #cbd5e1;
+    border-radius: 8px;
+    box-shadow: 0 8px 20px rgba(0,0,0,0.14);
+    z-index: 50;
+    padding: 4px;
+  }
+  .share-dropdown button {
+    width: 100%;
+    text-align: left;
+    border: none;
+    background: transparent;
+    padding: 8px 10px;
+    border-radius: 6px;
+    font-size: 13px;
+    cursor: pointer;
+    display: block;
+  }
+  .share-dropdown button:hover { background: #f1f5f9; }
+  @media print {
+    body * { visibility: hidden; }
+    #slipPrintSheet, #slipPrintSheet * { visibility: visible; }
+    #slipPrintSheet { position: absolute; left: 0; top: 0; width: 100%; }
+    .vslip-actions, .share-menu-wrap { display: none !important; }
+    .vslip,
+    .vslip-top,
+    .vslip-slogan,
+    .vslip-bhead,
+    .vslip-cell,
+    .vslip-foot {
+      -webkit-print-color-adjust: exact !important;
+      print-color-adjust: exact !important;
+    }
+  }
+  .vslip-edit {
+    border-bottom: 1px dashed #94a3b8;
+    padding: 0 3px;
+    min-width: 24px;
+    display: inline-block;
+  }
+  .vslip-edit:focus {
+    outline: none;
+    background: #fef9c3;
+    border-bottom: 1.5px solid #2563eb;
+  }
+  @media print {
+    .vslip-edit { border-bottom: none !important; background: transparent !important; }
+  }
+
+  /* Visual A4 Page Pagination on Page 6 */
+  #slipPrintSheet {
+    background: #e2e8f0;
+    padding: 16px;
+    border-radius: 10px;
+  }
+  .a4-sheet-page {
+    width: 210mm;
+    max-width: 100%;
+    min-height: 297mm;
+    margin: 0 auto 20px auto;
+    padding: 6mm;
+    background: #ffffff;
+    box-shadow: 0 4px 16px rgba(0, 0, 0, 0.14);
+    border: 1px solid #cbd5e1;
+    box-sizing: border-box;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    page-break-after: always;
+    break-after: page;
+  }
+  .a4-sheet-page:last-child {
+    page-break-after: auto;
+    break-after: auto;
+  }
+  .a4-sheet-page .slip-page-table {
+    flex: 1;
+    width: 100%;
+    height: 100%;
+  }
+  .a4-page-footer {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 11px;
+    font-weight: 700;
+    color: #475569;
+    border-top: 1px dashed #cbd5e1;
+    padding-top: 4px;
+    margin-top: 4px;
+  }
+  .a4-pager-bar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 8px;
+    background: #ffffff;
+    border: 1px solid #cbd5e1;
+    border-radius: 8px;
+    padding: 8px 12px;
+    margin-bottom: 14px;
+  }
+ @media print {
+    #slipPrintSheet {
+      background: transparent !important;
+      padding: 0 !important;
+      margin: 0 !important;
+      width: 100% !important;
+    }
+    .a4-pager-bar,
+    .a4-page-footer {
+      display: none !important;
+    }
+    .a4-sheet-page {
+      width: 100% !important;
+      height: auto !important;
+      min-height: 0 !important;
+      margin: 0 !important;
+      padding: 0 !important;
+      box-shadow: none !important;
+      border: none !important;
+      display: block !important;
+      page-break-inside: avoid !important;
+      break-inside: avoid !important;
+      page-break-after: always !important;
+      break-after: page !important;
+    }
+    .a4-sheet-page:last-child {
+      page-break-after: auto !important;
+      break-after: auto !important;
+    }
+    .slip-page-table {
+      width: 100% !important;
+      height: auto !important;
+    }
+    .slip-grid-cell {
+      padding: 3px 4px !important;
+    }
+    .vslip {
+      margin-bottom: 0 !important;
+    }
+
+    /* Compact 2x4 grid so all 8 slips fit on 1 A4 page */
+    .slip-page-table.per-8 .slip-grid-cell {
+      padding: 1.5px 3px !important;
+    }
+    .slip-page-table.per-8 .vslip {
+      border-width: 1.5px !important;
+    }
+    .slip-page-table.per-8 .vslip-top {
+      padding: 2px 6px 3px 6px !important;
+    }
+    .slip-page-table.per-8 .vslip-title {
+      font-size: 9.5px !important;
+      margin-bottom: 2px !important;
+    }
+    .slip-page-table.per-8 .vslip-hero {
+      grid-template-columns: 44px 1fr 48px !important;
+      gap: 4px !important;
+    }
+    .slip-page-table.per-8 .vslip-photo {
+      width: 40px !important;
+      height: 46px !important;
+    }
+    .slip-page-table.per-8 .vslip-panel {
+      font-size: 11px !important;
+      margin-bottom: 2px !important;
+    }
+    .slip-page-table.per-8 .vslip-slogan {
+      font-size: 8px !important;
+      padding: 1.5px 6px !important;
+    }
+    .slip-page-table.per-8 .vslip-sym-badge {
+      width: 44px !important;
+      height: 44px !important;
+      padding: 2px !important;
+    }
+    .slip-page-table.per-8 .vslip-sym-badge span {
+      font-size: 7px !important;
+    }
+    .slip-page-table.per-8 .vslip-bhead {
+      font-size: 8px !important;
+      padding: 2px 3px !important;
+    }
+    .slip-page-table.per-8 .vslip-cell {
+      min-height: 32px !important;
+      padding: 2px 4px !important;
+    }
+    .slip-page-table.per-8 .vslip-sl {
+      font-size: 20px !important;
+    }
+    .slip-page-table.per-8 .vslip-mini-sym {
+      width: 26px !important;
+      height: 26px !important;
+    }
+    .slip-page-table.per-8 .vslip-vote-custom-img {
+      width: 34px !important;
+      height: 22px !important;
+    }
+    .slip-page-table.per-8 .vslip-pub {
+      font-size: 7.5px !important;
+      padding: 1px 6px !important;
+    }
+    .slip-page-table.per-8 .vslip-cut {
+      font-size: 7.5px !important;
+      margin: 1px 0 !important;
+    }
+    .slip-page-table.per-8 .vslip-voter {
+      padding: 2px 6px 3px 6px !important;
+      font-size: 8.5px !important;
+      line-height: 1.18 !important;
+    }
+    .slip-page-table.per-8 .vslip-srbox {
+      padding: 0 4px !important;
+      font-size: 8.5px !important;
+    }
+    .slip-page-table.per-8 .vslip-foot {
+      font-size: 8px !important;
+      padding: 2px 4px !important;
+    }
+  }
+</style>
+  <style>
+    input[type="radio"],
+    input[type="checkbox"],
+    .field input[type="radio"],
+    .field input[type="checkbox"] {
+      width: 17px !important;
+      height: 17px !important;
+      min-height: 0 !important;
+      max-height: 17px !important;
+      padding: 0 !important;
+      margin: 0 !important;
+      box-shadow: none !important;
+      outline: none !important;
+      border-radius: 50% !important;
+    }
+    input[type="radio"]:focus,
+    input[type="radio"]:focus-visible,
+    .field input[type="radio"]:focus,
+    .field input[type="radio"]:focus-visible {
+      box-shadow: none !important;
+      outline: none !important;
+    }
+  </style>
+
+  </head>
+  <body>
+    <header class="appbar">
+      <div class="appbar-main">
+        <div class="brand">
+          <span class="brand-mark" aria-hidden="true">🗳️</span>
+          <div class="brand-text">
+            <strong>ઉમેદવાર એન્ટ્રી</strong>
+            <small>ગ્રામ પંચાયત ચૂંટણી&nbsp;૨૦૨૫ · Sarpanch &amp; Member entry</small>
+          </div>
+        </div>
+        <div class="appbar-tools">
+          <span id="userChip" class="user-chip" hidden>
+            <b id="userName"></b>
+            <button id="logoutBtn" type="button">લોગ આઉટ</button>
+          </span>
+          <span id="dbChip" class="chip chip-muted" title="Database">
+            <span class="dot"></span><span id="dbChipText">જોડાણ…</span>
+          </span>
+          <button id="themeBtn" class="icon-btn" type="button" title="Light / dark" aria-label="Light or dark theme">◐</button>
+        </div>
+      </div>
+      <div id="banner" class="banner" hidden></div>
+      <div class="active-village-banner" id="activeVillageBanner" style="display: none;">
+        <span>ગ્રામ પંચાયત / ગામ:</span>
+        <strong id="globalVillageDisplay">—</strong>
+      </div>
+    </header>
+
+    <div class="dash-shell">
+      <aside class="sidebar">
+        <button class="nav-item active" type="button" data-nav="village">
+          <span>૧ · ગામ પસંદગી</span><span id="badgeVillage" class="nav-badge" hidden>✓</span>
+        </button>
+        <button class="nav-item" type="button" data-nav="sarpanch">
+          <span>૨ · સરપંચ ની વિગત</span><span id="badgeSarpanch" class="nav-badge" hidden>✓</span>
+        </button>
+        <button class="nav-item" type="button" data-nav="member">
+          <span>૩ · સભ્ય ની વિગત</span><span id="badgeMember" class="nav-badge" hidden>✓</span>
+        </button>
+        <button class="nav-item" type="button" data-nav="list">
+          <span>૪ · સેવ થયેલ સભ્યો</span><span id="badgeList" class="nav-badge" hidden>0</span>
+        </button>
+        <button class="nav-item" type="button" data-nav="customSlip">
+          <span>૫ · કસ્ટમ સ્લિપ (Custom Slip)</span>
+        </button>
+        <button class="nav-item" type="button" data-nav="printSlip">
+          <span>૬ · સ્લિપ પ્રિન્ટ (Print Slip)</span>
+        </button>
+        <button class="nav-item" type="button" data-nav="search">
+          <span>૭ · શોધો (Search)</span>
+        </button>
+      </aside>
+
+      <main class="wrap">
+        <!-- ---------------------------------------------------------- village -->
+        <section class="card" data-view="village">
+          <div class="card-head">
+            <h2><span class="step">૧</span> ગામ પસંદગી <small>Location</small></h2>
+            <div class="stats">
+              <span class="stat"><b id="statVillageVoters">—</b><i>ગામ મતદાર</i></span>
+              <span class="stat"><b id="statWardVoters">—</b><i>વોર્ડ મતદાર</i></span>
+              <span class="stat"><b id="statWards">—</b><i>વોર્ડ</i></span>
+            </div>
+          </div>
+          <div class="grid grid-3">
+            <label class="field">
+              <span>જિલ્લો <i>District</i></span>
+              <select id="dist"></select>
+            </label>
+            <label class="field">
+              <span>તાલુકો <i>Taluka</i></span>
+              <select id="taluka"></select>
+            </label>
+            <label class="field">
+              <span>ગામ <i>Village</i></span>
+              <select id="vill"></select>
+            </label>
+            <label class="field">
+              <span>CPID</span>
+              <input id="cpid" type="text" readonly />
+            </label>
+            <label class="field field-wide">
+              <span>મતદાન બુથ <i>Booth name</i></span>
+              <input id="boothName" type="text" lang="gu" placeholder="પ્રાથમિક શાળા, …" />
+            </label>
+          </div>
+        </section>
+
+        <!-- --------------------------------------------------------- sarpanch -->
+        <section class="card" data-view="sarpanch" hidden>
+          <div class="card-head">
+            <h2><span class="step">૨</span> સરપંચ ની વિગત <small>Sarpanch</small></h2>
+            <button id="applyAllBtn" class="btn btn-ghost btn-sm" type="button" title="આ સરપંચ ની વિગત તેના બધા સભ્યો ના રેકોર્ડ માં અપડેટ કરો">
+              બધા સભ્યો માં અપડેટ
+            </button>
+          </div>
+          <div class="grid grid-3">
+            <label class="field">
+              <span>ક્રમ નંબર <i>Serial</i> <em class="req">*</em></span>
+              <input id="sarpanchSl" type="number" inputmode="numeric" min="1" step="1" />
+            </label>
+            <label class="field field-wide">
+              <span>સરપંચ નું નામ <i>Name</i></span>
+              <input id="sarpanchName" type="text" lang="gu" />
+            </label>
+            <label class="field">
+              <span>મોબાઈલ <i>Mobile</i></span>
+              <input id="mobile" type="tel" inputmode="tel" maxlength="15" />
+            </label>
+          </div>
+
+          <div class="split">
+            <div class="split-main">
+              <div class="grid grid-2">
+                <div class="field">
+                  <span>નિશાન <i>Symbol</i></span>
+                  <button class="symbol-btn" type="button" data-pick="sp">
+                    <img id="spSymbolThumb" alt="" hidden />
+                    <span id="spSymbolThumbEmpty" class="symbol-btn-empty">નિશાન પસંદ કરો</span>
+                    <span class="symbol-btn-caret">▾</span>
+                  </button>
+                </div>
+                <label class="field">
+                  <span>નિશાન નું નામ <i>Symbol name</i></span>
+                  <input id="spSymbolName" type="text" lang="gu" />
+                </label>
+              </div>
+              <label class="field">
+                <span>નિશાન ની ફાઈલ <i>Symbol path</i></span>
+                <input id="spSymbolPath" type="text" spellcheck="false" />
+              </label>
+              <div class="grid grid-2">
+                <div class="field">
+                  <span>સરપંચ ફોટો <i>Photo</i></span>
+                  <div class="uploader" data-upload="spPhoto">
+                    <input type="file" accept="image/*" hidden />
+                    <button class="btn btn-soft btn-block" type="button" data-act="browse">ફોટો અપલોડ કરો</button>
+                  </div>
+                </div>
+                <label class="field">
+                  <span>ફોટો ની ફાઈલ <i>Photo path</i></span>
+                  <input id="spPhotoPath" type="text" spellcheck="false" />
+                </label>
+              </div>
+            </div>
+            <div class="split-side">
+              <figure class="preview">
+                <img id="spSymbolPreview" alt="સરપંચ નિશાન" />
+                <figcaption>નિશાન પ્રિવ્યુ</figcaption>
+              </figure>
+              <figure class="preview">
+                <img id="spPhotoPreview" alt="સરપંચ ફોટો" />
+                <figcaption>સરપંચ ફોટો</figcaption>
+              </figure>
+            </div>
+          </div>
+
+          <div class="design">
+            <div class="radio-row" role="radiogroup" aria-label="ડીઝાઈન">
+              <label class="radio"><input type="radio" name="designMode" value="normal" checked /><span>સામાન્ય</span></label>
+              <label class="radio"><input type="radio" name="designMode" value="custom" /><span>ડીઝાઈન</span></label>
+            </div>
+            <label class="field field-grow">
+              <span>ડીઝાઈન ની ફાઈલ <i>Slip design</i></span>
+              <input id="designPath" type="text" spellcheck="false" />
+            </label>
+            <div class="uploader design-upload" data-upload="design">
+              <input type="file" accept="image/*" hidden />
+              <button class="btn btn-soft" type="button" data-act="browse">અપલોડ</button>
+            </div>
+            <figure class="preview preview-wide">
+              <img id="designPreview" alt="ડીઝાઈન" />
+              <figcaption>ડીઝાઈન પ્રિવ્યુ</figcaption>
+            </figure>
+          </div>
+        </section>
+
+        <!-- ----------------------------------------------------------- member -->
+        <section class="card" data-view="member" hidden>
+          <div class="card-head">
+            <h2><span class="step">૩</span> સભ્ય ની વિગત <small>Member</small></h2>
+            <span id="memberMode" class="chip chip-muted">નવો સભ્ય</span>
+          </div>
+          <div class="grid grid-3">
+            <label class="field">
+              <span>વોર્ડ <i>Ward</i> <em class="req">*</em></span>
+              <select id="ward"></select>
+            </label>
+            <label class="field">
+              <span>સભ્ય ક્રમ <i>Member no</i> <em class="req">*</em></span>
+              <input id="memberNo" type="number" inputmode="numeric" min="1" step="1" />
+            </label>
+            <label class="field">
+              <span>સભ્ય નું નામ <i>Name</i></span>
+              <input id="memberName" type="text" lang="gu" />
+            </label>
+          </div>
+
+          <div class="split">
+            <div class="split-main">
+              <div class="grid grid-2">
+                <div class="field">
+                  <span>નિશાન <i>Symbol</i></span>
+                  <button class="symbol-btn" type="button" data-pick="member">
+                    <img id="memberSymbolThumb" alt="" hidden />
+                    <span id="memberSymbolThumbEmpty" class="symbol-btn-empty">નિશાન પસંદ કરો</span>
+                    <span class="symbol-btn-caret">▾</span>
+                  </button>
+                </div>
+                <label class="field">
+                  <span>નિશાન નું નામ <i>Symbol name</i></span>
+                  <input id="memberSymbolName" type="text" lang="gu" />
+                </label>
+              </div>
+              <label class="field">
+                <span>નિશાન ની ફાઈલ <i>Symbol path</i></span>
+                <input id="memberSymbolPath" type="text" spellcheck="false" />
+              </label>
+              <div class="grid grid-2">
+                <div class="field">
+                  <span>સભ્ય ફોટો <i>Photo</i></span>
+                  <div class="uploader" data-upload="memberPhoto">
+                    <input type="file" accept="image/*" hidden />
+                    <button class="btn btn-soft btn-block" type="button" data-act="browse">ફોટો અપલોડ કરો</button>
+                  </div>
+                </div>
+                <label class="field">
+                  <span>ફોટો ની ફાઈલ <i>Photo path</i></span>
+                  <input id="memberPhotoPath" type="text" spellcheck="false" />
+                </label>
+              </div>
+            </div>
+            <div class="split-side">
+              <figure class="preview">
+                <img id="memberSymbolPreview" alt="સભ્ય નિશાન" />
+                <figcaption>નિશાન પ્રિવ્યુ</figcaption>
+              </figure>
+              <figure class="preview">
+                <img id="memberPhotoPreview" alt="સભ્ય ફોટો" />
+                <figcaption>સભ્ય ફોટો</figcaption>
+              </figure>
+            </div>
+          </div>
+        </section>
+
+        <!-- ------------------------------------------------------- saved list -->
+        <section class="card" data-view="list" hidden>
+          <div class="card-head">
+            <h2><span class="step">૪</span> સેવ થયેલ સભ્યો <small>Entered so far</small></h2>
+            <div style="display:flex; gap:8px;">  
+              <button id="reloadList" class="btn btn-ghost btn-sm" type="button">રિફ્રેશ</button>
+            </div>
+          </div>
+          <div id="wardCoverage" class="ward-pills"></div>
+          <div id="memberList" class="list">
+            <p class="empty">ગામ અને સરપંચ ક્રમ નંબર ભરો.</p>
+          </div>
+        </section>
+        
+        <!-- ------------------------------------------------- 5. custom slip builder -->
+        <section class="card" data-view="customSlip" hidden>
+          <div class="card-head">
+            <h2><span class="step">૫</span> કસ્ટમ સ્લિપ <small>Custom Slip</small></h2>
+            <div style="display:flex; gap:8px;">
+              <button id="saveSlipTplBtn" class="btn btn-primary btn-sm" type="button">ડિઝાઇન સેવ કરો</button>
+              <button id="goPrintSlipBtn" class="btn btn-soft btn-sm" type="button">૬ · સ્લિપ પ્રિન્ટ પર જાઓ →</button>
+            </div>
+          </div>
+
+          <div class="grid grid-2" style="margin-bottom:14px;">
+
+            <label class="field">
+              <span>ઉપરનું હેડિંગ <i>Election Title</i></span>
+              <input id="slipTitle" type="text" lang="gu" value="ગ્રામ પંચાયત સામાન્ય ચૂંટણી - ૨૦૨૬" />
+            </label>
+            <label class="field">
+              <span>પેનલ / પાર્ટી નું નામ <i>Panel / Party Name</i></span>
+              <input id="slipPanelName" type="text" lang="gu" value="ગ્રામ વિકાસ પેનલ" />
+            </label>
+            <label class="field">
+              <span>સ્લોગન (પીળી પટ્ટી) <i>Yellow Banner Slogan</i></span>
+              <input id="slipSlogan" type="text" lang="gu" value="ગામ નો વિકાસ અમારો સંકલ્પ · હવે પરિવર્તન નિશ્ચિત" />
+            </label>
+            <label class="field">
+              <span>મતદાન અપીલ લાઈન <i>Ballot Strip Instruction</i></span>
+              <input id="slipAppeal" type="text" lang="gu" value="નિશાન સામે નું બટન દબાવી જંગી બહુમતી થી વિજયી બનાવો" />
+            </label>
+            <label class="field">
+              <span>મતદાન તારીખ અને સમય <i>Voting Date & Time</i></span>
+              <input id="slipPollTime" type="text" lang="gu" value="મતદાન તારીખ : --/--/૨૦૨૬ · સમય : સવારે ૭:૦૦ થી સાંજે ૫:૦૦ સુધી" />
+            </label>
+            <label class="field">
+              <span>પ્રકાશક / કોપી <i>Publisher & Copies</i></span>
+              <input id="slipPublisher" type="text" lang="gu" value="પ્રકાશક : ચૂંટણી પ્રચાર સમિતિ" />
+            </label>
+            <label class="field">
+              <span>બેનર બેકગ્રાઉન્ડ કલર <i>Header Theme Color</i></span>
+              <input id="slipBgColor" type="color" value="#24195e" style="height:42px; padding:4px;" />
+            </label>
+            <div class="field">
+              <label>પિતા / પતિ નું નામ</label>
+              <input id="slipRelName" type="text" lang="gu" placeholder="પિતા / પતિ નું નામ" />
+            </div>
+            <div class="field">
+              <label>ઘર નંબર</label>
+              <input id="slipHouseNo" type="text" value="00" />
+            </div>
+            <div class="field">
+              <label>ઉંમર</label>
+              <input id="slipAge" type="text" value="00" />
+            </div>
+            <div class="field">
+              <label>જાતિ</label>
+              <select id="slipGender">
+                <option value="સ્ત્રી">સ્ત્રી</option>
+                <option value="પુરુષ">પુરુષ</option> 
+                <option value="પુરુષ">અન્ય</option>
+              </select>
+            </div>
+            <label class="field">
+              <span>ઉમેદવાર નો ફોટો <i>Candidate Photo (Upload / Override)</i></span>
+              <input id="slipCustomPhotoFile" type="file" accept="image/*" />
+            </label>
+            <label class="field">
+              <span>નિશાન / ચિહ્ન <i>Symbol / Nishan (Pick or Upload)</i></span>
+              <div style="display:flex; gap:8px;">
+                <button id="slipPickSymbolBtn" class="btn btn-soft btn-sm" type="button" style="flex:1;">🎯 નિશાન પસંદ કરો</button>
+                <input id="slipCustomSymbolFile" type="file" accept="image/*" style="flex:1;" />
+              </div>
+            </label>
+
+            <div class="field">
+              <span>ગામ નું નામ બતાવવું છે? (Show Gam Name)</span>
+              <div style="display:flex; gap:18px; align-items:center; min-height:42px; padding:4px 2px;">
+                <label style="display:inline-flex; align-items:center; gap:6px; cursor:pointer; font-weight:600; margin:0;">
+                  <input type="radio" name="slipShowGam" value="yes" checked style="width:16px; height:16px; accent-color:#174978; cursor:pointer;" />
+                  <span>હા (Yes)</span>
+                </label>
+                <label style="display:inline-flex; align-items:center; gap:6px; cursor:pointer; font-weight:600; margin:0;">
+                  <input type="radio" name="slipShowGam" value="no" style="width:16px; height:16px; accent-color:#174978; cursor:pointer;" />
+                  <span>ના (No)</span>
+                </label>
+              </div>
+            </div>
+            <label class="field">
+              <span>ગામ નું નામ (ડાબી બાજુ - Left Village Name)</span>
+              <input id="slipGamName" type="text" lang="gu" placeholder="Step 1 માંથી આપોઆપ આવશે..." />
+            </label>
+
+            <div class="field">
+              <span>ગામ / પેનલ લોગો બતાવવો છે? (Show Right Logo)</span>
+              <div style="display:flex; gap:18px; align-items:center; min-height:42px; padding:4px 2px;">
+                <label style="display:inline-flex; align-items:center; gap:6px; cursor:pointer; font-weight:600; margin:0;">
+                  <input type="radio" name="slipShowLogo" value="yes" checked style="width:16px; height:16px; accent-color:#174978; cursor:pointer;" />
+                  <span>હા (Yes)</span>
+                </label>
+                <label style="display:inline-flex; align-items:center; gap:6px; cursor:pointer; font-weight:600; margin:0;">
+                  <input type="radio" name="slipShowLogo" value="no" style="width:16px; height:16px; accent-color:#174978; cursor:pointer;" />
+                  <span>ના (No)</span>
+                </label>
+              </div>
+            </div>
+            <label class="field">
+              <span>ગામ / પેનલ લોગો (જમણી બાજુ - Right Image)</span>
+              <input id="slipGamRightFile" type="file" accept="image/*" />
+            </label>
+          </div>
+
+          <div class="field">
+            <label for="slipLayoutType">સ્લિપ પ્રકાર (Slip Style)</label>
+            <select id="slipLayoutType">
+              <option value="classic">1. હાલની સ્લિપ (Current Maroon Banner)</option>
+              <option value="combo">2. પેનલ કોમ્બો સ્લિપ (સરપંચ + સભ્ય બંને)</option>
+              <option value="sarpanch">3. ફક્ત સરપંચ સ્લિપ (Only Sarpanch)</option>
+              <option value="sabhya">4. ફક્ત સભ્ય સ્લિપ (Only Sabhya)</option>
+            </select>
+          </div>
+
+          <h3 style="margin:10px 0; font-size:14px; color:#555;">લાઈવ સ્લિપ પ્રિવ્યૂ (Live Preview)</h3>
+          <div id="customSlipPreview"></div>
+        </section>
+
+        <!-- ------------------------------------------------- 6. print slip output -->
+        <section class="card" data-view="printSlip" hidden>
+          <div class="card-head">
+            <h2><span class="step">૬</span> સ્લિપ પ્રિન્ટ <small>Print Slip</small></h2>
+           <div style="display:flex; gap:8px; flex-wrap:wrap; align-items:center;">
+              <button id="loadSlipVotersBtn" class="btn btn-soft btn-sm" type="button">મતદારો લોડ કરો</button>
+
+              <!-- Direct PDF Download Button -->
+              <button id="downloadSlipsPdfBtn" class="btn btn-soft btn-sm" type="button">📥 Download Slip</button>
+
+              <!-- Share Slip Dropdown (WhatsApp & Email) -->
+              <div class="share-menu-wrap">
+                <button id="shareMenuBtn" class="btn btn-soft btn-sm" type="button">🔗 Share Slip ▾</button>
+                <div id="shareMenu" class="share-dropdown" hidden>
+                  <button id="shareBulkWhatsappBtn" type="button">💬 Share via WhatsApp</button>
+                  <button id="shareBulkEmailBtn" type="button">✉️ Share via Email</button>
+                  <button type="button" id="shareBulkNativeBtn">📲 Other Apps</button>
+                </div>
+              </div>
+
+              <button id="printSlipsNowBtn" class="btn btn-primary btn-sm" type="button">🖨️ Print Slip</button>
+            </div>
+          </div>
+
+          <div class="grid grid-3" style="margin-bottom:14px;">
+            <label class="field">
+              <span>વોર્ડ પસંદ કરો <i>Filter by Ward</i></span>
+              <select id="printSlipWard">
+                <option value="">બધા વોર્ડ (All Wards)</option>
+              </select>
+            </label>
+            <label class="field">
+              <span>મતદાર શોધો (નામ / ક્રમ / EPIC) <i>Search Voter</i></span>
+              <input id="printSlipSearch" type="search" lang="gu" placeholder="નામ અથવા ક્રમ નંબર લખો..." />
+            </label>
+          <label class="field">
+            <span>કેટલી સ્લિપ બતાવવી? (Batch Size)</span>
+            <select id="printSlipLimit">
+              <option value="50">૫૦ સ્લિપ / બેચ</option>
+              <option value="100">૧૦૦ સ્લિપ / બેચ</option>
+              <option value="200" selected>૨૦૦ સ્લિપ / બેચ</option>
+              <option value="500">૫૦૦ સ્લિપ / બેચ</option>
+              <option value="1000">૧,૦૦૦ સ્લિપ / બેચ (Max)</option>
+            </select>
+          </label>
+
+            <label class="field">
+              <span>બેચ પસંદ કરો (Jump to Batch)</span>
+              <select id="printSlipBatchSelect">
+                <option value="0">1 - 1,000</option>
+              </select>
+            </label>
+
+            <label class="field">
+              <span>ક્રમ નં. થી (From Sr.)</span>
+              <input id="printSlipFrom" type="number" min="1" placeholder="દા.ત. 1001" />
+            </label>
+
+            <label class="field">
+              <span>ક્રમ નં. સુધી (To Sr.)</span>
+              <input id="printSlipTo" type="number" min="1" placeholder="દા.ત. 2000" />
+            </label>
+
+            <div class="field" style="display:flex; gap:6px; align-items:flex-end;">
+              <button type="button" id="prevSlipBatchBtn" class="btn">◀ પાછળ</button>
+              <span id="slipBatchInfo" style="padding:8px 10px; font-weight:600;">1 - 1,000</span>
+              <button type="button" id="nextSlipBatchBtn" class="btn">આગળ ▶</button>
+            </div>
+
+                
+            <div class="field">
+              <label>એક પેજ પર સ્લિપ (Slips / Page)</label>
+              <select id="printSlipsPerPage">
+                <option value="2">2 Slips / Page (1×2)</option>
+                <option value="4">4 Slips / Page (2×2)</option>
+                <option value="6" selected>6 Slips / Page (2×3)</option>
+                <option value="8">8 Slips / Page (2×4)</option>
+              </select>
+            </div>
+
+            <div class="field">
+              <label>પેજ સાઈઝ (Paper Size)</label>
+              <select id="printPaperSize">
+                <option value="a4" selected>A4 Size</option>
+                <option value="a3">A3 Size</option>
+              </select>
+            </div>
+          </div>
+
+          <div id="slipPrintSheet">
+            <p class="empty">પહેલા Step 1 માં ગામ પસંદ કરો અને "મતદારો લોડ કરો" પર ક્લિક કરો.</p>
+          </div>
+        </section>
+
+        <!-- ------------------------------------------------------ global search -->
+        <section class="card" data-view="search" hidden>
+          <div class="card-head">
+            <h2><span class="step">7</span> ઉમેદવાર શોધો <small>Verify Entry</small></h2>
+            <span id="searchCount" class="chip chip-muted">ઓછામાં ઓછા ૨ અક્ષર લખો</span>
+          </div>
+          <div class="grid grid-2" style="margin-bottom: 14px;">
+            <label class="field field-wide">
+              <span>સરપંચ / સભ્ય નું નામ, મોબાઈલ અથવા CPID લખો <i>Search database</i></span>
+              <input id="globalSearchInput" type="search" lang="gu" placeholder="દા.ત. રમેશભાઈ, 98250..., અથવા CPID..." autocomplete="off" />
+            </label>
+          </div>
+          <div id="globalSearchResults" class="list">
+            <p class="empty">કોઈ સભ્ય કે સરપંચ ની એન્ટ્રી થઈ છે કે નહીં તે ચકાસવા ઉપર નામ અથવા મોબાઈલ નંબર લખો.</p>
+          </div>
+        </section>
+      </main>
+    </div>
+
+    <!-- -------------------------------------------------------- action bar -->
+    <div class="actionbar">
+      <div class="actionbar-inner">
+        <div class="actionbar-info">
+          <span id="ctxLine">—</span>
+        </div>
+        <div class="actionbar-btns">
+          <button id="clearBtn" class="btn btn-ghost" type="button">સભ્ય ક્લિયર</button>
+          <button id="saveBtn" class="btn btn-primary" type="button">
+            <span>સેવ કરો</span><kbd>Ctrl+S</kbd>
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- ------------------------------------------------------ symbol sheet -->
+    <div id="sheet" class="sheet" hidden>
+      <div class="sheet-backdrop" data-close></div>
+      <div class="sheet-panel" role="dialog" aria-modal="true" aria-label="નિશાન પસંદ કરો">
+        <div class="sheet-head">
+          <h3 id="sheetTitle">નિશાન પસંદ કરો</h3>
+          <button class="icon-btn" type="button" data-close aria-label="બંધ કરો">✕</button>
+        </div>
+        <div class="sheet-search">
+          <input id="symbolSearch" type="search" placeholder="નિશાન શોધો… (type to search)" autocomplete="off" />
+          <span id="symbolCount" class="muted"></span>
+        </div>
+        <div id="symbolGrid" class="symbol-grid"></div>
+        <div class="sheet-foot">
+          <button class="btn btn-ghost btn-block" type="button" data-clear-symbol>નિશાન કાઢી નાખો</button>
+        </div>
+      </div>
+    </div>
+    <div id="printReport" class="print-only"></div>
+    <div id="toasts" class="toasts" aria-live="polite"></div>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script>
+    <script src="app.js"></script>
+  </body>
+</html>
