@@ -854,8 +854,10 @@ async function applyToAll() {
 
 function updateContext() {  
   const bits = [];
+  let selectedVillageName = '';
   if (el.vill.value && el.vill.selectedIndex > 0) {
-    bits.push(el.vill.options[el.vill.selectedIndex].text);
+    selectedVillageName = el.vill.options[el.vill.selectedIndex].text.trim();
+    bits.push(selectedVillageName);
   }
   if (num(el.sarpanchSl.value) !== null) bits.push('સરપંચ ' + num(el.sarpanchSl.value));
   if (num(el.ward.value) !== null) bits.push('વોર્ડ ' + num(el.ward.value));
@@ -869,6 +871,8 @@ function updateContext() {
     num(el.memberNo.value) !== null &&
     el.memberName.value.trim()
   );
+
+  syncSelectedVillage(selectedVillageName);
 }
 
 /* ------------------------------------------------------------ global search */
@@ -2010,13 +2014,14 @@ window.shareOneSlip = async function (idx, channel) {
   }
 };
 
-// =========================================================================
-// Global Live English -> Gujarati Auto-Transliteration 
-// =========================================================================
+// Global Live English -> Gujarati Dropdown Suggestions + Virtual Gujarati Keyboard
 (function initLiveGujaratiAutoTyping() {
   const cache = new Map();
-  const timers = new WeakMap();
-  const wordState = new WeakMap(); // Stores { prefixText, rawEng } for the active word
+  let debounceTimer = null;
+  let activeInput = null;
+  let currentWordMeta = null; // { start, end, rawEng }
+  let suggestions = [];
+  let selectedIndex = 0;
 
   const GUJARATI_FIELD_IDS = new Set([
     'sarpanchName',
@@ -2032,23 +2037,14 @@ window.shareOneSlip = async function (idx, channel) {
     'globalSearchInput'
   ]);
 
- async function fetchGujaratiWord(engWord) {
-    const key = engWord.toLowerCase();
-    if (cache.has(key)) return cache.get(key);
-
-    try {
-      const url = `/api/gujarati?text=${encodeURIComponent(key)}`;
-      const res = await fetch(url);
-      const data = await res.json();
-      if (data && data.gujarati) {
-        cache.set(key, data.gujarati);
-        return data.gujarati;
-      }
-    } catch (_) {}
-    return engWord;
+  function isGujaratiInput(el) {
+    if (!el || (el.tagName !== 'INPUT' && el.tagName !== 'TEXTAREA')) return false;
+    if (el.type && !['text', 'search'].includes(el.type)) return false;
+    return GUJARATI_FIELD_IDS.has(el.id) || el.getAttribute('lang') === 'gu';
   }
 
   function triggerFieldUpdate(target) {
+    if (!target) return;
     if (target.id === 'printSlipSearch') {
       slipBatchOffset = 0;
       renderPrintSlips();
@@ -2057,82 +2053,419 @@ window.shareOneSlip = async function (idx, channel) {
     } else if (target.id === 'slipGamName') {
       renderCustomSlipPreview();
       if (loadedVoters.length) renderPrintSlips();
-    } else if (target.id.startsWith('slip')) {
+    } else if (target.id && target.id.startsWith('slip')) {
       renderCustomSlipPreview();
     } else {
       updateContext();
     }
   }
 
+  // ---------------------------------------------------------------------------
+  // 1. SUGGESTION DROPDOWN UI & TRANSLITERATION FETCH (Top 5 Choices)
+  // ---------------------------------------------------------------------------
+  const menu = document.createElement('div');
+  menu.className = 'guj-suggest-menu';
+  menu.hidden = true;
+  document.body.appendChild(menu);
+
+  function hideMenu() {
+    menu.hidden = true;
+    suggestions = [];
+    selectedIndex = 0;
+    currentWordMeta = null;
+  }
+
+  function positionMenu(input) {
+    const rect = input.getBoundingClientRect();
+    menu.style.left = Math.min(rect.left, window.innerWidth - 240) + 'px';
+    menu.style.top = rect.bottom + 4 + 'px';
+    menu.style.minWidth = Math.max(170, Math.min(rect.width, 280)) + 'px';
+  }
+
+  function renderMenu() {
+    if (!activeInput || !suggestions.length) {
+      hideMenu();
+      return;
+    }
+    menu.innerHTML = '';
+    suggestions.forEach((word, idx) => {
+      const btn = document.createElement('button');
+      btn.type = 'button';
+      btn.className = 'guj-suggest-item' + (idx === selectedIndex ? ' active' : '');
+
+      const label = document.createElement('span');
+      label.textContent = word;
+
+      const numHint = document.createElement('span');
+      numHint.className = 'guj-suggest-num';
+      numHint.textContent = idx + 1;
+
+      btn.append(label, numHint);
+      btn.addEventListener('mousedown', (ev) => {
+        ev.preventDefault();
+        applySuggestion(word, true);
+      });
+      menu.appendChild(btn);
+    });
+    positionMenu(activeInput);
+    menu.hidden = false;
+  }
+
+  function applySuggestion(chosenWord, addTrailingSpace = true) {
+    if (!activeInput || !currentWordMeta) return;
+    const val = activeInput.value;
+    const before = val.slice(0, currentWordMeta.start);
+    const after = val.slice(currentWordMeta.end);
+    const spacer = addTrailingSpace && !after.startsWith(' ') ? ' ' : '';
+
+    activeInput.value = before + chosenWord + spacer + after;
+    const newPos = (before + chosenWord + spacer).length;
+    activeInput.setSelectionRange(newPos, newPos);
+
+    const target = activeInput;
+    hideMenu();
+    triggerFieldUpdate(target);
+  }
+
+  async function fetchGujaratiSuggestions(engWord) {
+    const key = engWord.toLowerCase();
+    if (cache.has(key)) return cache.get(key);
+
+    try {
+      const url = `https://inputtools.google.com/request?text=${encodeURIComponent(key)}&itc=gu-t-i0-und&num=5&cp=0&cs=1&ie=utf-8&oe=utf-8`;
+      const res = await fetch(url);
+      const data = await res.json();
+      if (data && data[0] === 'SUCCESS' && Array.isArray(data[1]?.[0]?.[1])) {
+        const list = [...new Set([...data[1][0][1], engWord])];
+        cache.set(key, list);
+        return list;
+      }
+    } catch (_) {}
+    return [engWord];
+  }
+
+  function getAsciiWordAtCursor(input) {
+    const pos = input.selectionStart ?? input.value.length;
+    const textBefore = input.value.slice(0, pos);
+    const match = textBefore.match(/([a-zA-Z]+)$/);
+    if (!match) return null;
+    return {
+      rawEng: match[1],
+      start: pos - match[1].length,
+      end: pos
+    };
+  }
+
   document.addEventListener('input', (e) => {
     const target = e.target;
-    const isGujField = target && (GUJARATI_FIELD_IDS.has(target.id) || target.getAttribute('lang') === 'gu');
-    if (!isGujField || target.dataset.gujBusy === '1') return;
+    if (!isGujaratiInput(target)) return;
+    activeInput = target;
 
-    const val = target.value;
-    const inputType = e.inputType || '';
-
-    // Reset word buffer on space, backspace, delete, or empty input
-    if (!val || /\s$/.test(val) || inputType.startsWith('delete')) {
-      wordState.delete(target);
+    const wordInfo = getAsciiWordAtCursor(target);
+    if (!wordInfo) {
+      hideMenu();
       return;
     }
 
-    // Grab the newly typed ASCII letter(s) at the end of the input
-    const trailingAscii = val.match(/([a-zA-Z]+)$/);
-    if (!trailingAscii) {
-      wordState.delete(target);
-      return;
-    }
-
-    const newlyTyped = trailingAscii[1];
-    const beforeAscii = val.slice(0, val.length - newlyTyped.length);
-    let st = wordState.get(target);
-
-    // If this is a continuation of the same word (e.g., "ન" + "ikita"), append to rawEng ("n" + "ikita" = "nikita")
-    if (st && beforeAscii === st.prefixText + st.lastGuj) {
-      st.rawEng += newlyTyped;
-    } else {
-      // Starting a brand-new English word
-      st = {
-        prefixText: beforeAscii,
-        rawEng: newlyTyped,
-        lastGuj: newlyTyped
-      };
-    }
-    wordState.set(target, st);
-
-    clearTimeout(timers.get(target));
-    const timer = setTimeout(async () => {
-      const currentSt = wordState.get(target);
-      if (!currentSt || !currentSt.rawEng) return;
-
-      const engSnapshot = currentSt.rawEng;
-      const gujWord = await fetchGujaratiWord(engSnapshot);
-
-      // Re-check latest state in case user typed more letters while fetching
-      const latestSt = wordState.get(target);
-      if (!latestSt) return;
-
-      target.dataset.gujBusy = '1';
-      if (latestSt.rawEng === engSnapshot) {
-        latestSt.lastGuj = gujWord;
-        target.value = latestSt.prefixText + gujWord;
-      } else if (latestSt.rawEng.startsWith(engSnapshot)) {
-        const extraEng = latestSt.rawEng.slice(engSnapshot.length);
-        latestSt.lastGuj = gujWord;
-        target.value = latestSt.prefixText + gujWord + extraEng;
-      }
-      target.dataset.gujBusy = '0';
-
-      triggerFieldUpdate(target);
-    }, 140);
-
-    timers.set(target, timer);
+    currentWordMeta = wordInfo;
+    clearTimeout(debounceTimer);
+    debounceTimer = setTimeout(async () => {
+      const snap = wordInfo.rawEng;
+      const list = await fetchGujaratiSuggestions(snap);
+      if (!activeInput || !currentWordMeta || currentWordMeta.rawEng !== snap) return;
+      suggestions = list;
+      selectedIndex = 0;
+      renderMenu();
+    }, 130);
   });
+
+  document.addEventListener('keydown', (e) => {
+    if (menu.hidden || !suggestions.length) return;
+
+    if (e.key === 'ArrowDown') {
+      e.preventDefault();
+      selectedIndex = (selectedIndex + 1) % suggestions.length;
+      renderMenu();
+    } else if (e.key === 'ArrowUp') {
+      e.preventDefault();
+      selectedIndex = (selectedIndex - 1 + suggestions.length) % suggestions.length;
+      renderMenu();
+    } else if (e.key === 'Enter' || e.key === 'Tab' || e.key === ' ') {
+      e.preventDefault();
+      applySuggestion(suggestions[selectedIndex], true);
+    } else if (e.key >= '1' && e.key <= String(suggestions.length)) {
+      e.preventDefault();
+      applySuggestion(suggestions[Number(e.key) - 1], true);
+    } else if (e.key === 'Escape') {
+      e.preventDefault();
+      hideMenu();
+    }
+  });
+
+  document.addEventListener('click', (e) => {
+    if (!menu.contains(e.target) && e.target !== activeInput) {
+      hideMenu();
+    }
+  });
+
+  window.addEventListener('scroll', () => {
+    if (!menu.hidden && activeInput) positionMenu(activeInput);
+  }, true);
+
+  // ---------------------------------------------------------------------------
+  // 2. DOCKED VIRTUAL GUJARATI KEYBOARD + INLINE INPUT ICONS
+  // ---------------------------------------------------------------------------
+  const MATRA_KEYS = ['ા', 'િ', 'ી', 'ુ', 'ૂ', 'ૃ', 'ે', 'ૈ', 'ો', 'ૌ', 'ં', 'ઃ', '્'];
+
+  const KEY_TABS = {
+    consonants: [
+      'ક', 'ખ', 'ગ', 'ઘ', 'ઙ', 'ચ', 'છ', 'જ', 'ઝ', 'ઞ', 'ટ',
+      'ઠ', 'ડ', 'ઢ', 'ણ', 'ત', 'થ', 'દ', 'ધ', 'ન', 'પ', 'ફ',
+      'બ', 'ભ', 'મ', 'ય', 'ર', 'લ', 'વ', 'શ', 'ષ', 'સ', 'હ',
+      'ળ', 'ક્ષ', 'જ્ઞ', 'ત્ર', 'શ્ર', 'અ', 'આ', 'ઇ', 'ઈ', 'ઉ', 'એ'
+    ],
+    vowels: [
+      'અ', 'આ', 'ઇ', 'ઈ', 'ઉ', 'ઊ', 'ઋ', 'એ', 'ઐ', 'ઓ', 'ઔ',
+      'અં', 'અઃ', '૦', '૧', '૨', '૩', '૪', '૫', '૬', '૭', '૮',
+      '૯', '.', ',', '-', '/', '(', ')', '।', '₹', 'ૐ', 'ઁ'
+    ]
+  };
+
+  let activeTab = 'consonants';
+
+  const kbPanel = document.createElement('div');
+  kbPanel.className = 'guj-kb-panel';
+  kbPanel.hidden = true;
+  
+  kbPanel.innerHTML = `
+    <div class="guj-kb-head">
+      <div class="guj-kb-title-wrap">
+        <div class="guj-kb-title">⌨️ ગુજરાતી કીબોર્ડ</div>
+        <div class="guj-kb-target-badge" id="gujKbTargetLabel">લખવા માટે કોઈપણ નામનું ખાનું પસંદ કરો</div>
+      </div>
+      <button type="button" class="guj-kb-close" id="gujKbCloseBtn" title="બંધ કરો" aria-label="બંધ કરો">✕</button>
+    </div>
+    <div class="guj-kb-body">
+      <div class="guj-kb-toolbar">
+        <div class="guj-kb-tabs">
+          <button type="button" class="guj-kb-tab active" data-kbtab="consonants">કક્કો (વ્યંજન)</button>
+          <button type="button" class="guj-kb-tab" data-kbtab="vowels">સ્વર + અંક (૦-૯)</button>
+        </div>
+        <span style="font-size:11.5px; font-weight:700; color:#475569;">માત્રાઓ (પીળા બટન)</span>
+      </div>
+      <div class="guj-kb-matra-strip" id="gujKbMatraStrip"></div>
+      <div class="guj-kb-grid" id="gujKbGrid"></div>
+      <div class="guj-kb-footer">
+        <button type="button" class="guj-key space" id="gujKbSpaceBtn">Space (જગ્યા)</button>
+        <button type="button" class="guj-key ctrl danger" id="gujKbBackBtn">⌫ Backspace</button>
+      </div>
+    </div>
+  `;
+
+  document.body.appendChild(kbPanel);
+  const kbGrid = kbPanel.querySelector('#gujKbGrid');
+  const matraStrip = kbPanel.querySelector('#gujKbMatraStrip');
+  const targetLabel = kbPanel.querySelector('#gujKbTargetLabel');
+
+  function updateTargetBadge(field) {
+    if (!targetLabel || !field) return;
+    const labelText =
+      field.closest('label')?.textContent?.trim().split('\n')[0] ||
+      field.placeholder ||
+      field.id;
+    targetLabel.textContent = 'સક્રિય ખાનું: ' + labelText;
+  }
+
+  document.addEventListener('focusin', (e) => {
+    if (isGujaratiInput(e.target)) {
+      activeInput = e.target;
+      updateTargetBadge(e.target);
+    }
+  });
+
+  function getTargetField() {
+    if (activeInput && document.body.contains(activeInput)) return activeInput;
+    const fallback = document.getElementById('sarpanchName') || document.getElementById('memberName');
+    if (fallback) {
+      activeInput = fallback;
+      updateTargetBadge(fallback);
+    }
+    return activeInput;
+  }
+
+  function insertTextAtCursor(text) {
+    const field = getTargetField();
+    if (!field) return;
+    hideMenu();
+    field.focus();
+    const start = field.selectionStart ?? field.value.length;
+    const end = field.selectionEnd ?? field.value.length;
+    field.value = field.value.slice(0, start) + text + field.value.slice(end);
+    const nextPos = start + text.length;
+    field.setSelectionRange(nextPos, nextPos);
+    triggerFieldUpdate(field);
+  }
+
+  function backspaceAtCursor() {
+    const field = getTargetField();
+    if (!field) return;
+    hideMenu();
+    field.focus();
+    const start = field.selectionStart ?? field.value.length;
+    const end = field.selectionEnd ?? field.value.length;
+    if (start !== end) {
+      field.value = field.value.slice(0, start) + field.value.slice(end);
+      field.setSelectionRange(start, start);
+    } else if (start > 0) {
+      field.value = field.value.slice(0, start - 1) + field.value.slice(end);
+      field.setSelectionRange(start - 1, start - 1);
+    }
+    triggerFieldUpdate(field);
+  }
+
+  function renderMatraStrip() {
+    matraStrip.innerHTML = '';
+    MATRA_KEYS.forEach((m) => {
+      const btn = document.createElement('button');
+      btn.type = 'button';
+      btn.className = 'guj-key matra';
+      btn.textContent = m;
+      btn.addEventListener('mousedown', (ev) => {
+        ev.preventDefault();
+        insertTextAtCursor(m);
+      });
+      matraStrip.appendChild(btn);
+    });
+  }
+
+  function renderKeyboardKeys() {
+    kbGrid.innerHTML = '';
+    KEY_TABS[activeTab].forEach((ch) => {
+      const key = document.createElement('button');
+      key.type = 'button';
+      key.className = 'guj-key';
+      key.textContent = ch;
+      key.addEventListener('mousedown', (ev) => {
+        ev.preventDefault();
+        insertTextAtCursor(ch);
+      });
+      kbGrid.appendChild(key);
+    });
+  }
+
+  function setKeyboardOpen(open) {
+    kbPanel.hidden = !open;
+    document.body.classList.toggle('guj-kb-open', open);
+    if (open) {
+      renderMatraStrip();
+      renderKeyboardKeys();
+      const field = getTargetField();
+      if (field) {
+        field.focus();
+        field.scrollIntoView({ behavior: 'smooth', block: 'center' });
+      }
+    }
+  }
+
+  function attachInlineKeyboardButtons() {
+    document.querySelectorAll('input').forEach((input) => {
+      if (!isGujaratiInput(input)) return;
+      if (input.dataset.gujInlineWired) return;
+      if (input.classList.contains('combo-input')) return;
+
+      input.dataset.gujInlineWired = '1';
+
+      const wrap = document.createElement('div');
+      wrap.className = 'guj-input-wrap';
+      input.parentNode.insertBefore(wrap, input);
+      wrap.appendChild(input);
+
+      const iconBtn = document.createElement('button');
+      iconBtn.type = 'button';
+      iconBtn.className = 'guj-inline-kb-btn';
+      iconBtn.title = 'ગુજરાતી કીબોર્ડ ખોલો / બંધ કરો';
+      iconBtn.setAttribute('aria-label', 'ગુજરાતી કીબોર્ડ');
+      iconBtn.textContent = '⌨️';
+
+      iconBtn.addEventListener('mousedown', (ev) => {
+        ev.preventDefault();
+        const isSameFieldOpen = !kbPanel.hidden && activeInput === input;
+        activeInput = input;
+        updateTargetBadge(input);
+        setKeyboardOpen(!isSameFieldOpen);
+
+        document
+          .querySelectorAll('.guj-inline-kb-btn')
+          .forEach((b) => b.classList.remove('active'));
+        if (!kbPanel.hidden) iconBtn.classList.add('active');
+      });
+
+      wrap.appendChild(iconBtn);
+    });
+  }
+
+  kbPanel.querySelector('#gujKbHalantBtn')?.addEventListener('mousedown', (e) => {
+    e.preventDefault();
+    insertTextAtCursor('્');
+  });
+
+  kbPanel.querySelector('#gujKbSpaceBtn')?.addEventListener('mousedown', (e) => {
+    e.preventDefault();
+    insertTextAtCursor(' ');
+  });
+
+  kbPanel.querySelector('#gujKbBackBtn')?.addEventListener('mousedown', (e) => {
+    e.preventDefault();
+    backspaceAtCursor();
+  });
+
+  kbPanel.querySelectorAll('[data-kbtab]').forEach((tabBtn) => {
+    tabBtn.addEventListener('click', () => {
+      activeTab = tabBtn.dataset.kbtab;
+      kbPanel.querySelectorAll('[data-kbtab]').forEach((b) =>
+        b.classList.toggle('active', b === tabBtn)
+      );
+      renderKeyboardKeys();
+    });
+  });
+
+  kbPanel.querySelector('#gujKbCloseBtn')?.addEventListener('click', () => {
+    setKeyboardOpen(false);
+    document
+      .querySelectorAll('.guj-inline-kb-btn')
+      .forEach((b) => b.classList.remove('active'));
+  });
+
+  attachInlineKeyboardButtons();
 })();
+const VILLAGE_STORAGE_KEY = 'gp2026_selected_village';
 
+function syncSelectedVillage(villageName) {
+  const cleanName = (villageName || '').trim();
 
+  if (cleanName) {
+    localStorage.setItem(VILLAGE_STORAGE_KEY, cleanName);
+  } else {
+    localStorage.removeItem(VILLAGE_STORAGE_KEY);
+  }
+
+  const banner = document.getElementById('activeVillageBanner');
+  const display = document.getElementById('globalVillageDisplay');
+  if (display) display.textContent = cleanName || '—';
+  if (banner) banner.style.display = cleanName ? 'inline-flex' : 'none';
+
+  document.querySelectorAll('.selected-village-text').forEach((node) => {
+    node.textContent = cleanName || 'ગામ પસંદ કરો';
+  });
+}
+
+const selectedVillage = document.getElementById('villageInput')?.value || '';
+syncSelectedVillage(selectedVillage);
+// 1. Restore saved village immediately when any page loads
+document.addEventListener('DOMContentLoaded', () => {
+  const savedVillage = localStorage.getItem(VILLAGE_STORAGE_KEY) || '';
+  syncSelectedVillage(savedVillage);
+});
 
 function wireEvents() {
   el.dist.addEventListener('change', () => onDistrict().catch((e) => toast(e.message, 'bad')));
@@ -2293,7 +2626,7 @@ function wireEvents() {
     document.querySelectorAll('.vslip-share-menu').forEach((m) => { m.hidden = true; });
   });
 
-el.downloadSlipsPdfBtn.addEventListener('click', async () => {
+  el.downloadSlipsPdfBtn.addEventListener('click', async () => {
   if (!currentRenderedVoters.length) return toast('પહેલા મતદારો લોડ કરો', 'bad');
   const paperSize = (document.getElementById('printPaperSize')?.value || 'a4').toLowerCase();
   const perPage = parseInt(document.getElementById('printSlipsPerPage')?.value || '6', 10);
@@ -2620,8 +2953,8 @@ el.downloadSlipsPdfBtn.addEventListener('click', async () => {
     }
   } catch (err) {
     console.error('[dashboard]', err);
+    }
   }
-}
     document.querySelectorAll('input[name="slipShowGam"]').forEach((radio) => {
     radio.addEventListener('change', () => {
       const show = document.querySelector('input[name="slipShowGam"]:checked')?.value !== 'no';
@@ -2637,7 +2970,7 @@ el.downloadSlipsPdfBtn.addEventListener('click', async () => {
     if (el.slipGamRightFile) el.slipGamRightFile.disabled = !showLogo;
     renderCustomSlipPreview();
     if (loadedVoters.length) renderPrintSlips();
-  });
+    });
   });
 
 

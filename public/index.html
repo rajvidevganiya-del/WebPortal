@@ -599,11 +599,7 @@
           <button id="themeBtn" class="icon-btn" type="button" title="Light / dark" aria-label="Light or dark theme">◐</button>
         </div>
       </div>
-      <div id="banner" class="banner" hidden></div>
-      <div class="active-village-banner" id="activeVillageBanner" style="display: none;">
-        <span>ગ્રામ પંચાયત / ગામ:</span>
-        <strong id="globalVillageDisplay">—</strong>
-      </div>
+      <div id="banner" class="banner" hidden></div> 
     </header>
 
     <div class="dash-shell">
@@ -670,6 +666,9 @@
         <section class="card" data-view="sarpanch" hidden>
           <div class="card-head">
             <h2><span class="step">૨</span> સરપંચ ની વિગત <small>Sarpanch</small></h2>
+            <div class="view-village-bar">
+              ગામ: <strong class="selected-village-text">ગામ પસંદ કરો</strong>
+            </div>
             <button id="applyAllBtn" class="btn btn-ghost btn-sm" type="button" title="આ સરપંચ ની વિગત તેના બધા સભ્યો ના રેકોર્ડ માં અપડેટ કરો">
               બધા સભ્યો માં અપડેટ
             </button>
@@ -759,6 +758,9 @@
         <section class="card" data-view="member" hidden>
           <div class="card-head">
             <h2><span class="step">૩</span> સભ્ય ની વિગત <small>Member</small></h2>
+            <div class="view-village-bar">
+              ગામ: <strong class="selected-village-text">ગામ પસંદ કરો</strong>
+            </div>
             <span id="memberMode" class="chip chip-muted">નવો સભ્ય</span>
           </div>
           <div class="grid grid-3">
@@ -827,6 +829,9 @@
         <section class="card" data-view="list" hidden>
           <div class="card-head">
             <h2><span class="step">૪</span> સેવ થયેલ સભ્યો <small>Entered so far</small></h2>
+            <div class="view-village-bar">
+              ગામ: <strong class="selected-village-text">ગામ પસંદ કરો</strong>
+            </div>
             <div style="display:flex; gap:8px;">  
               <button id="reloadList" class="btn btn-ghost btn-sm" type="button">રિફ્રેશ</button>
             </div>
@@ -841,6 +846,9 @@
         <section class="card" data-view="customSlip" hidden>
           <div class="card-head">
             <h2><span class="step">૫</span> કસ્ટમ સ્લિપ <small>Custom Slip</small></h2>
+            <div class="view-village-bar">
+              ગામ: <strong class="selected-village-text">ગામ પસંદ કરો</strong>
+            </div>
             <div style="display:flex; gap:8px;">
               <button id="saveSlipTplBtn" class="btn btn-primary btn-sm" type="button">ડિઝાઇન સેવ કરો</button>
               <button id="goPrintSlipBtn" class="btn btn-soft btn-sm" type="button">૬ · સ્લિપ પ્રિન્ટ પર જાઓ →</button>
@@ -964,6 +972,9 @@
         <section class="card" data-view="printSlip" hidden>
           <div class="card-head">
             <h2><span class="step">૬</span> સ્લિપ પ્રિન્ટ <small>Print Slip</small></h2>
+            <div class="view-village-bar">
+              ગામ: <strong class="selected-village-text">ગામ પસંદ કરો</strong>
+            </div>
            <div style="display:flex; gap:8px; flex-wrap:wrap; align-items:center;">
               <button id="loadSlipVotersBtn" class="btn btn-soft btn-sm" type="button">મતદારો લોડ કરો</button>
 
@@ -1058,6 +1069,9 @@
         <section class="card" data-view="search" hidden>
           <div class="card-head">
             <h2><span class="step">7</span> ઉમેદવાર શોધો <small>Verify Entry</small></h2>
+            <div class="view-village-bar">
+              ગામ: <strong class="selected-village-text">ગામ પસંદ કરો</strong>
+            </div>
             <span id="searchCount" class="chip chip-muted">ઓછામાં ઓછા ૨ અક્ષર લખો</span>
           </div>
           <div class="grid grid-2" style="margin-bottom: 14px;">
