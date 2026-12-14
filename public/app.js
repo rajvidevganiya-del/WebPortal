@@ -2267,6 +2267,35 @@ window.shareOneSlip = async function (idx, channel) {
   const matraStrip = kbPanel.querySelector('#gujKbMatraStrip');
   const targetLabel = kbPanel.querySelector('#gujKbTargetLabel');
 
+  const kbHead = kbPanel.querySelector('.guj-kb-head');
+  let isDragging = false;
+  let dragOffsetX = 0;
+  let dragOffsetY = 0;
+
+  kbHead?.addEventListener('mousedown', (e) => {
+    if (e.target.closest('button')) return;
+    isDragging = true;
+    const rect = kbPanel.getBoundingClientRect();
+    dragOffsetX = e.clientX - rect.left;
+    dragOffsetY = e.clientY - rect.top;
+    kbPanel.style.right = 'auto';
+    kbPanel.style.bottom = 'auto';
+    kbPanel.style.left = rect.left + 'px';
+    kbPanel.style.top = rect.top + 'px';
+  });
+
+  document.addEventListener('mousemove', (e) => {
+    if (!isDragging) return;
+    const maxLeft = window.innerWidth - kbPanel.offsetWidth - 8;
+    const maxTop = window.innerHeight - kbPanel.offsetHeight - 8;
+    kbPanel.style.left = Math.max(8, Math.min(e.clientX - dragOffsetX, maxLeft)) + 'px';
+    kbPanel.style.top = Math.max(8, Math.min(e.clientY - dragOffsetY, maxTop)) + 'px';
+  });
+
+  document.addEventListener('mouseup', () => {
+    isDragging = false;
+  });
+
   function updateTargetBadge(field) {
     if (!targetLabel || !field) return;
     const labelText =

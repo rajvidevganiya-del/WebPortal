@@ -1963,18 +1963,22 @@ select {
 
 .guj-kb-panel {
   position: fixed;
-  right: 20px;
-  bottom: 72px;
-  z-index: 99992;
-  width: min(610px, calc(100vw - 24px));
-  background: #f1f5f9;
-  color: #0f172a;
-  border: 1px solid #cbd5e1;
+  right: 22px;
+  bottom: 22px;
+  left: auto;
+  transform: none;
+  z-index: 99995;
+  width: min(640px, calc(100vw - 24px));
+  background: rgba(255, 255, 255, 0.96);
+  backdrop-filter: blur(10px);
+  border: 1px solid rgba(22, 101, 52, 0.22);
   border-radius: 18px;
-  box-shadow: 0 22px 50px rgba(15, 23, 42, 0.32), 0 0 0 1px rgba(255, 255, 255, 0.6) inset;
+  box-shadow:
+    0 20px 45px rgba(15, 23, 42, 0.22),
+    0 6px 16px rgba(22, 101, 52, 0.14);
   overflow: hidden;
-  user-select: none;
-  animation: gujKbPop 0.18s ease-out;
+  animation: gujKbFloatIn 0.22s cubic-bezier(0.16, 1, 0.3, 1);
+  transition: box-shadow 0.2s ease;
 }
 
 @keyframes gujKbPop {
@@ -1991,10 +1995,12 @@ select {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  padding: 11px 16px;
-  background: linear-gradient(135deg, #14532d 0%, #166534 60%, #15803d 100%);
+  gap: 10px;
+  padding: 10px 14px;
+  background: linear-gradient(135deg, #166534 0%, #15803d 100%);
   color: #ffffff;
-  cursor: move;
+  cursor: grab;
+  user-select: none;
 }
 
 .guj-kb-title-wrap {
