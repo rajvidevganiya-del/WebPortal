@@ -1900,6 +1900,22 @@ function formatSlipShareText(voter) {
   ].filter(Boolean).join('\n');
 }
 
+function applySlipColorToClone(clone, slipColor) {
+  clone.style.setProperty('--slip-bg', slipColor);
+  clone.style.setProperty('border-color', slipColor, 'important');
+  clone.style.setProperty('background', '#ffffff', 'important');
+  clone.style.setProperty('color', '#111827', 'important');
+
+  // Apply chosen color to all header, footer, and table-head bars in both Classic & Navy layouts
+  clone
+    .querySelectorAll('.vslip-top, .vslip-foot, .vslip-bhead, .vslip-navy-head, .vslip-navy-foot, .vslip-navy-th')
+    .forEach((bar) => {
+      bar.style.setProperty('background', slipColor, 'important');
+      bar.style.setProperty('background-color', slipColor, 'important');
+      bar.style.setProperty('color', '#ffffff', 'important');
+    });
+}
+
 window.downloadOneSlip = async function (idx) {
   const card = document.getElementById('vslip-' + idx);
   const voter = currentRenderedVoters[idx];
@@ -1909,8 +1925,9 @@ window.downloadOneSlip = async function (idx) {
   const actions = clone.querySelector('.vslip-actions');
   if (actions) actions.remove();
  const tpl = getSlipTemplate();
-  const slipColor = tpl.bgColor || '#5b1d15';
-  clone.style.cssText = `width:700px; max-width:700px; margin:0; background:#fff; box-sizing:border-box; border-color:${slipColor};`;
+  const slipColor = tpl.bgColor || '#24195e';
+  clone.style.cssText = `width:700px; max-width:700px; margin:0; box-sizing:border-box;`;
+  applySlipColorToClone(clone, slipColor);
   clone.querySelectorAll('.vslip-top, .vslip-foot, .vslip-navy-head, .vslip-navy-foot').forEach((node) => {
     node.style.background = slipColor;
     node.style.backgroundColor = slipColor;
@@ -2465,6 +2482,19 @@ window.shareOneSlip = async function (idx, channel) {
       .forEach((b) => b.classList.remove('active'));
   });
 
+  window.toggleGujaratiKeyboard = function () {
+    const field = getTargetField();
+    const shouldOpen = kbPanel.hidden;
+    if (field) updateTargetBadge(field);
+    setKeyboardOpen(shouldOpen);
+
+    document.querySelectorAll('.guj-inline-kb-btn').forEach((btn) => {
+      const wrap = btn.closest('.guj-input-wrap');
+      const isTarget = !kbPanel.hidden && wrap && field && wrap.contains(field);
+      btn.classList.toggle('active', Boolean(isTarget));
+    });
+  };
+  
   attachInlineKeyboardButtons();
 })();
 const VILLAGE_STORAGE_KEY = 'gp2026_selected_village';
@@ -2567,11 +2597,73 @@ function wireEvents() {
   });
 
   document.addEventListener('keydown', (ev) => {
-    if ((ev.ctrlKey || ev.metaKey) && ev.key.toLowerCase() === 's') {
+    const key = ev.key.toLowerCase();
+
+    // Keep existing Ctrl + S save shortcut as-is
+    if ((ev.ctrlKey || ev.metaKey) && key === 's') {
       ev.preventDefault();
       save();
+      return;
     }
-    if (ev.key === 'Escape' && !el.sheet.hidden) closeSheet();
+
+    // Close symbol sheet, share menus, or Gujarati keyboard on Escape
+    if (ev.key === 'Escape') {
+      if (el.sheet && !el.sheet.hidden) {
+        closeSheet();
+        return;
+      }
+      if (el.shareMenu && !el.shareMenu.hidden) {
+        el.shareMenu.hidden = true;
+        return;
+      }
+      const kbPanel = document.querySelector('.guj-kb-panel');
+      if (kbPanel && !kbPanel.hidden && typeof window.toggleGujaratiKeyboard === 'function') {
+        window.toggleGujaratiKeyboard();
+        return;
+      }
+    }
+
+    // Alt-based speed entry shortcuts (do not interfere with normal typing)
+    if (ev.altKey && !ev.ctrlKey && !ev.metaKey) {
+      if (key === 'k') {
+        ev.preventDefault();
+        if (typeof window.toggleGujaratiKeyboard === 'function') {
+          window.toggleGujaratiKeyboard();
+        }
+        return;
+      }
+
+      if (key === 'n') {
+        ev.preventDefault();
+        switchView('member');
+        nextMember();
+        toast('નવો સભ્ય ક્રમ તૈયાર છે (Alt + N)', '');
+        return;
+      }
+
+      if (key === 'y') {
+        ev.preventDefault();
+        const activeView = document.querySelector('[data-view]:not([hidden])')?.dataset.view;
+        openSheet(activeView === 'sarpanch' ? 'sp' : 'member');
+        return;
+      }
+
+      const viewMap = {
+        '1': 'village',
+        '2': 'sarpanch',
+        '3': 'member',
+        '4': 'list',
+        '5': 'customSlip',
+        '6': 'printSlip',
+        '7': 'search'
+      };
+      if (viewMap[key]) {
+        ev.preventDefault();
+        const navBtn = document.querySelector(`[data-nav="${viewMap[key]}"]`);
+        if (navBtn) navBtn.click();
+        else switchView(viewMap[key]);
+      }
+    }
   });
 
   ['slipTitle', 'slipPanelName', 'slipSlogan', 'slipAppeal', 'slipPollTime', 'slipPublisher', 'slipBgColor']
